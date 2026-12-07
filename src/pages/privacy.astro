@@ -1,0 +1,72 @@
+---
+import PageLayout from "@/layouts/Base.astro";
+
+const meta = {
+	description:
+		"What this site and the josebarbosa.dev Social publishing app collect, why, and how to have it deleted.",
+	title: "Privacy policy",
+};
+
+const updated = "December 7, 2026";
+---
+
+<PageLayout meta={meta}>
+	<header class="lb-chapter">
+		<p class="lb-chapter-eyebrow">Privacy</p>
+		<h1 class="lb-chapter-heading">Privacy policy</h1>
+		<p class="lb-chapter-lead">Last updated {updated}.</p>
+	</header>
+
+	<div class="lb-prose">
+		<p>
+			This policy covers josebarbosa.dev and the josebarbosa.dev Social app, the publishing
+			tool Jose Barbosa uses to schedule posts for the businesses he runs (josebarbosa.dev,
+			.NET SaaS, .NET Thailand, Vera and others).
+		</p>
+
+		<h2>This website</h2>
+		<ul>
+			<li>
+				<strong>Contact form.</strong> When you send a message, the name, email, topic and
+				message you enter are stored in a private CRM so I can reply. They are not sold or
+				shared for marketing.
+			</li>
+			<li>
+				<strong>Analytics.</strong> Anonymous usage data (pages viewed, referrer, device type and
+				campaign tags) is collected with PostHog to understand which content is useful.
+			</li>
+		</ul>
+
+		<h2 id="social-app">The josebarbosa.dev Social app</h2>
+		<p>
+			The app connects to Facebook, Instagram, LinkedIn and similar networks only for accounts
+			and pages that Jose Barbosa owns or administers. When an administrator connects an
+			account, the app receives an access token and basic profile or page details (name,
+			picture, ID) from that network, and uses them only to publish and schedule posts and to
+			read the results of those posts.
+		</p>
+		<ul>
+			<li>It does not collect data about other people who see or interact with the posts.</li>
+			<li>It does not sell, rent or share data with third parties.</li>
+			<li>
+				Tokens and post data are stored on a private, self-hosted server and are removed when an
+				account is disconnected.
+			</li>
+		</ul>
+
+		<h2 id="data-deletion">Deleting your data</h2>
+		<p>
+			To have any data about you deleted, send a request through the
+			<a href="/contact/">contact form</a>. It is removed within 30 days. If you connected an
+			account to the josebarbosa.dev Social app, you can also revoke its access at any time from
+			that network's settings (for Facebook: Settings &amp; privacy → Business integrations; for
+			LinkedIn: Settings → Data privacy → Permitted services). Revoking access stops all further
+			use, and the stored token is deleted.
+		</p>
+
+		<h2>Contact</h2>
+		<p>
+			Questions about this policy: use the <a href="/contact/">contact form</a>.
+		</p>
+	</div>
+</PageLayout>
