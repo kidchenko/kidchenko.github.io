@@ -11,11 +11,19 @@ I also started building websites and software to solve my own problems. The goal
 
 I didn't move to Europe, and I didn't ship six SaaS products.
 
-## The coding came back
+## The year in numbers
 
-I track my computer time with RescueTime. From January to March it logged 534 hours of software development, more than in all of 2025. February looks inflated, so I don't trust the exact number, but I do trust the direction. My calendar used to be one-on-ones, hiring and planning. This year it was mostly an editor and a few coding agents.
+| | 2025 | 2026 |
+| :-- | --: | --: |
+| Software development | 349 h | 1,018 h |
+| Communication and scheduling | 415 h | 185 h |
+| Days in the gym | 136 | 58 |
 
-The pace didn't last. From April it dropped to somewhere between 30 and 60 hours a month.
+The hours come from RescueTime, up to 24 December this year. The gym days come from Fitbod, and that export stops on 14 November.
+
+My calendar used to be one-on-ones, hiring and planning. This year I wrote almost three times as much software and spent less than half the time on communication.
+
+More than half of those coding hours came between January and March. February alone logged 245 hours. Two of its days show 20 hours each, so I don't trust the exact number, but I do trust the direction. No month since has matched that pace.
 
 ## What I shipped
 
@@ -31,7 +39,7 @@ The pace didn't last. From April it dropped to somewhere between 30 and 60 hours
 
 None of them is a SaaS product, so none of them counts toward the six.
 
-**[Thai Dividends](https://josebarbosa.dev/thaidividends).** A calendar of ex-dividend and payment dates for stocks on the Thai exchange, in English and Thai. I invest for dividends, so this one is close to home.
+**[Thai Dividends](https://josebarbosa.dev/thaidividends).** A calendar of ex-dividend and payment dates for stocks on the Thai exchange, in English and Thai.
 
 **[Terna](https://terna.josebarbosa.dev).** Training, food and recovery in one app, because building muscle takes all three. The web version is live. I log my own meals in it, and I still find food logging hard, so making it quicker is high on my list.
 
@@ -49,11 +57,29 @@ I use LLMs every day, and for a long time I had no idea what was going on inside
 
 The code is on GitHub: [kidchenko/dotnet-gpt2](https://github.com/kidchenko/dotnet-gpt2). If you can read a `for` loop, you can read it.
 
+## Training
+
+February was my biggest month of coding, and I didn't train once.
+
+When I went back in March, I trained 12 or 13 days a month for two months, full body, built around squats, Romanian deadlifts, incline dumbbell press and pulldowns. In May I squatted 87.5 kg for 6 reps, up from a best of 80 kg for 6 in 2025. Then it went quiet, with four sessions between June and August. I started again in September.
+
+## Investing
+
+I invest for dividends, in Brazil and in Thailand.
+
+In Brazil it's about 87% stocks and 13% real estate funds. When I last reviewed it in November, four companies made up around 41% of the portfolio: Sanepar (SAPR11), Itaúsa (ITSA4), BB Seguridade (BBSE3) and Vivo (VIVT3). I had 41 positions. I'm rebalancing for quality and cutting down the number of real estate funds, and I'd rather not sell anything at a big loss to do it.
+
+I also sold covered calls and puts for extra income. One put on Banco do Brasil (BBAS3) was exercised, and on a position that small the broker's fee ate a good part of the return. Now I'd rather roll the option than be assigned. In October, when Brazilian stocks fell hard, I bought Banco do Brasil shares.
+
+In Thailand, the names I held this year include Advanced Info Service (ADVANC), Kasikornbank (KBANK), Bangkok Bank (BBL), TISCO and the water utility TTW. Keeping track of their dates is what Thai Dividends is for.
+
+None of this is advice. It's just what I did.
+
 ## Back to Bangkok
 
 I spent the first months of the year in Pernambuco, with my family and the house. Europe was supposed to come next. Instead, in June I moved back to Bangkok.
 
-Away from the keyboard, I kept lifting, started weekly dance classes, and took up making candles and soap.
+I also started weekly dance classes, and took up making candles and soap.
 
 ## 2027
 
