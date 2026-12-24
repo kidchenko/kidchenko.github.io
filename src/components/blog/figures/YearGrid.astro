@@ -1,0 +1,108 @@
+---
+/** One square per day, a row of weeks per year. Filled squares are the given dates (MM-DD). */
+import Figure from "./Figure.astro";
+
+interface Props {
+	title: string;
+	note?: string | undefined;
+	unit: string;
+	years: { year: number; days: string[]; until?: string }[];
+}
+const { title, note, unit, years } = Astro.props;
+const DAY = 86_400_000;
+const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const grids = years.map(({ year, days, until = "12-31" }) => {
+	const filled = new Set(days);
+	const start = Date.UTC(year, 0, 1);
+	const offset = (new Date(start).getUTCDay() + 6) % 7; // Monday first
+	const length = (Date.UTC(year + 1, 0, 1) - start) / DAY;
+	const week = (i: number) => Math.floor((i + offset) / 7);
+	const cells = Array.from({ length }, (_, i) => {
+		const date = new Date(start + i * DAY);
+		const key = date.toISOString().slice(5, 10);
+		return { x: week(i), y: (i + offset) % 7, on: filled.has(key), out: key > until, date };
+	});
+	const ticks = months.map((name, m) => ({
+		name,
+		x: week((Date.UTC(year, m, 1) - start) / DAY),
+	}));
+	return { year, count: days.length, cells, ticks };
+});
+---
+
+<Figure note={note} title={title}>
+	{
+		grids.map(({ year, count, cells, ticks }) => (
+			<div class="yg">
+				<div class="yg-head">
+					<span>{year}</span>
+					<span>
+						{count} {unit}
+					</span>
+				</div>
+				<svg aria-label={`${year}: ${count} ${unit}`} role="img" viewBox="0 0 530 70">
+					{cells.map((c) => (
+						<rect
+							class:list={["yg-cell", { on: c.on, out: c.out }]}
+							height="8"
+							rx="1.5"
+							width="8"
+							x={c.x * 10}
+							y={c.y * 10}
+						>
+							{c.on && <title>{fmt.format(c.date)}</title>}
+						</rect>
+					))}
+				</svg>
+				<div aria-hidden="true" class="yg-ticks">
+					{ticks.map((t) => (
+						<span style={`left:${(t.x / 53) * 100}%`}>{t.name.slice(0, 1)}</span>
+					))}
+				</div>
+			</div>
+		))
+	}
+</Figure>
+
+<style>
+	.yg {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		line-height: 1.4;
+	}
+	.yg + .yg {
+		margin-top: 1.25rem;
+	}
+	.yg-head {
+		display: flex;
+		justify-content: space-between;
+		margin-bottom: 0.5rem;
+	}
+	.yg svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.yg-cell {
+		fill: color-mix(in oklab, var(--color-global-text) 11%, transparent);
+	}
+	.yg-cell.on {
+		fill: var(--color-accent);
+	}
+	.yg-cell.out {
+		fill: none;
+		stroke: color-mix(in oklab, var(--color-global-text) 14%, transparent);
+	}
+	.yg-ticks {
+		position: relative;
+		height: 1.1rem;
+		margin-top: 0.3rem;
+		font-size: 0.6875rem;
+		color: var(--color-muted);
+	}
+	.yg-ticks span {
+		position: absolute;
+	}
+</style>

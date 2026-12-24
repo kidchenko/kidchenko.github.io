@@ -1,0 +1,36 @@
+---
+/** Shared frame for post figures: title above, optional note below. */
+interface Props {
+	title: string;
+	note?: string | undefined;
+}
+const { title, note } = Astro.props;
+---
+
+<figure class="fig">
+	<figcaption class="fig-title">{title}</figcaption>
+	<slot />
+	{note && <div class="fig-note">{note}</div>}
+</figure>
+
+<style>
+	.fig {
+		margin: 2.25rem 0;
+		padding: 1.25rem 0;
+		border-block: 1px solid color-mix(in oklab, var(--color-global-text) 14%, transparent);
+	}
+	.fig-title {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 600;
+		line-height: 1.5;
+		margin-bottom: 1.1rem;
+	}
+	.fig-note {
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		line-height: 1.6;
+		color: var(--color-muted);
+		margin-top: 1rem;
+	}
+</style>
