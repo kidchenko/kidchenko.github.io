@@ -1,13 +1,15 @@
 ---
 title: "2026: six SaaS products planned, seven tray apps shipped"
-description: "My 2026 in review: leaving a 60-person department to build on my own, seven Rust tray apps, GPT-2 in plain C#, and moving back to Bangkok."
+description: "My 2026 in review: helping my family build a home in Brazil, seven Rust tray apps, GPT-2 in plain C#, and Bangkok instead of Europe."
 publishDate: "2026-12-24"
 tags: ["retrospective", "ai", "saas", "open-source"]
 ---
 
-In December 2025 I left Seven Peaks Software, where I ran a 60-engineer department, and went back to Brazil to build my own products.
+In December 2025 I left Seven Peaks Software, where I ran a 60-engineer department, and went back to Brazil to help my family build their home in the Nordeste. After that, the plan was to move to Europe.
 
-The goal I set for the year was about six SaaS products, using AI for as much of the work as I could. That isn't what happened.
+I also started building websites and software to solve my own problems. The goal I set for the year was about six SaaS products, using AI for as much of the work as I could.
+
+I didn't move to Europe, and I didn't ship six SaaS products.
 
 ## The coding came back
 
@@ -49,7 +51,7 @@ The code is on GitHub: [kidchenko/dotnet-gpt2](https://github.com/kidchenko/dotn
 
 ## Back to Bangkok
 
-I spent the first months of the year in Brazil, some of them with my family in Pernambuco. In June I moved back to Bangkok.
+I spent the first months of the year in Pernambuco, with my family and the house. Europe was supposed to come next. Instead, in June I moved back to Bangkok.
 
 Away from the keyboard, I kept lifting, started weekly dance classes, and took up making candles and soap.
 
