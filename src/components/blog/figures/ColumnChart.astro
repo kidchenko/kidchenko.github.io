@@ -1,0 +1,64 @@
+---
+/** Columns over time, one series. Every column carries its value, so there is no axis. */
+import Figure from "./Figure.astro";
+
+interface Props {
+	title: string;
+	note?: string | undefined;
+	unit?: string;
+	data: { label: string; value: number }[];
+}
+const { title, note, unit = "", data } = Astro.props;
+const max = Math.max(...data.map((d) => d.value));
+---
+
+<Figure note={note} title={title}>
+	<dl class="cols">
+		{
+			data.map(({ label, value }) => (
+				<div class="col">
+					<dt class="col-label">{label}</dt>
+					<dd class="col-cell">
+						<span class="col-value">{`${value}${unit}`}</span>
+						<span class="col-bar" style={`height:${(value / max) * 9}rem`} />
+					</dd>
+				</div>
+			))
+		}
+	</dl>
+</Figure>
+
+<style>
+	.cols {
+		display: flex;
+		margin: 0;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		line-height: 1.4;
+	}
+	.col {
+		flex: 1;
+		display: flex;
+		flex-direction: column-reverse;
+		text-align: center;
+	}
+	.col-cell {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 0.3rem;
+		height: 10.75rem;
+		margin: 0;
+		border-bottom: 1px solid color-mix(in oklab, var(--color-global-text) 30%, transparent);
+	}
+	.col-bar {
+		width: 1.5rem;
+		border-radius: 4px 4px 0 0;
+		background: var(--color-accent);
+	}
+	.col-label {
+		margin-top: 0.4rem;
+		color: var(--color-muted);
+	}
+</style>

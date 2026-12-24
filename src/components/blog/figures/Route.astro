@@ -1,0 +1,99 @@
+---
+/** A path of stops. A stop marked `skipped` is one that was planned and never happened. */
+import Figure from "./Figure.astro";
+
+interface Props {
+	title: string;
+	note?: string | undefined;
+	stops: { place: string; when: string; text: string; skipped?: boolean }[];
+}
+const { title, note, stops } = Astro.props;
+---
+
+<Figure note={note} title={title}>
+	<div class="route" role="list">
+		{
+			stops.map(({ place, when, text, skipped }) => (
+				<div class:list={["stop", { skipped }]} role="listitem">
+					<span aria-hidden="true" class="dot" />
+					<div class="when">{when}</div>
+					<div class="place">{place}</div>
+					<div class="text">{text}</div>
+				</div>
+			))
+		}
+	</div>
+</Figure>
+
+<style>
+	.route {
+		display: grid;
+	}
+	.stop {
+		position: relative;
+		padding: 0 0 1.25rem 1.75rem;
+		line-height: 1.4;
+	}
+	.stop:last-child {
+		padding-bottom: 0;
+	}
+	.stop:not(:last-child)::before {
+		content: "";
+		position: absolute;
+		left: 0.375rem;
+		top: 0.9rem;
+		bottom: -0.2rem;
+		border-left: 2px solid var(--color-accent);
+	}
+	.dot {
+		position: absolute;
+		left: 0;
+		top: 0.2rem;
+		width: 0.875rem;
+		height: 0.875rem;
+		border-radius: 50%;
+		background: var(--color-accent);
+		border: 2px solid var(--color-accent);
+	}
+	.skipped .dot {
+		background: var(--color-global-bg);
+		border-color: var(--color-muted);
+	}
+	.when {
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		color: var(--color-muted);
+	}
+	.place {
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+	}
+	.skipped .place {
+		color: var(--color-muted);
+		text-decoration: line-through;
+	}
+	.text {
+		font-size: 0.9375rem;
+	}
+	@media (min-width: 640px) {
+		.route {
+			grid-auto-flow: column;
+			grid-auto-columns: 1fr;
+		}
+		.stop,
+		.stop:last-child {
+			padding: 1.6rem 1rem 0 0;
+		}
+		.stop:not(:last-child)::before {
+			left: 0.9rem;
+			right: 0;
+			top: 0.375rem;
+			bottom: auto;
+			border-left: 0;
+			border-top: 2px solid var(--color-accent);
+		}
+		.dot {
+			top: 0;
+		}
+	}
+</style>

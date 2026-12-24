@@ -1,0 +1,228 @@
+---
+title: "2026: six SaaS products planned, seven tray apps shipped"
+description: "My 2026 in four parts: life, work, health and investments. A family home in Brazil, seven Rust tray apps, GPT-2 in plain C#, and Bangkok instead of Europe."
+publishDate: "2026-12-24"
+tags: ["retrospective", "ai", "saas", "open-source"]
+---
+
+import { Image } from "astro:assets";
+import AppGrid from "@/components/blog/figures/AppGrid.astro";
+import BarChart from "@/components/blog/figures/BarChart.astro";
+import ColumnChart from "@/components/blog/figures/ColumnChart.astro";
+import Route from "@/components/blog/figures/Route.astro";
+import Stats from "@/components/blog/figures/Stats.astro";
+import YearGrid from "@/components/blog/figures/YearGrid.astro";
+import cafe from "@/assets/img/apps/cafe-icon.png";
+import cantos from "@/assets/img/apps/cantos-icon.svg";
+import cota from "@/assets/img/apps/cota-icon.svg";
+import cotaPanel from "@/assets/img/apps/cota-panel.png";
+import luz from "@/assets/img/apps/luz-icon.png";
+import porta from "@/assets/img/apps/porta-icon.png";
+import sonus from "@/assets/img/apps/sonus-icon.png";
+import suavez from "@/assets/img/apps/suavez-icon.png";
+import veraInbox from "@/assets/img/apps/vera-inbox.png";
+import gymDays from "./2026-retrospective/gym-days.json";
+
+In December 2025 I left Seven Peaks Software, where I ran a 60-engineer department. I had two plans for the year: help my family build their home in Brazil and then move to Europe, and ship about six SaaS products.
+
+I didn't move to Europe, and I didn't ship six SaaS products. This is what happened instead, in four parts.
+
+<Stats
+	items={[
+		{ value: "2", label: "countries", note: "Europe was the plan" },
+		{ value: "1,018 h", label: "writing software", note: "349 h in 2025" },
+		{ value: "58", label: "days in the gym", note: "136 in 2025" },
+		{ value: "41", label: "Brazilian holdings", note: "in November" },
+	]}
+/>
+
+## Life
+
+I went back to Brazil to help my family build their home in the Nordeste, and spent the first months of the year in Pernambuco with them and the house. Europe was supposed to come next. Instead, in June I moved back to Bangkok.
+
+<Route
+	title="The plan and the year"
+	stops={[
+		{
+			place: "Bangkok",
+			when: "Until Dec 2025",
+			text: "Head of Engineering",
+		},
+		{
+			place: "Pernambuco",
+			when: "From Jan 2026",
+			text: "Family and the house",
+		},
+		{ place: "Europe", when: "After that", text: "The plan", skipped: true },
+		{ place: "Bangkok", when: "Since Jun 2026", text: "Back again" },
+	]}
+/>
+
+I also started weekly dance classes, and took up making candles and soap.
+
+## Work
+
+I started building websites and software to solve my own problems. The goal I set was about six SaaS products, using AI for as much of the work as I could.
+
+My calendar used to be one-on-ones, hiring and planning. This year I wrote almost three times as much software as in 2025, and spent less than half the time on communication: 185 hours, down from 415.
+
+<ColumnChart
+	title="Hours writing software, first half of 2026"
+	note="Source: RescueTime. Two days in February show 20 hours each, so treat that month as a direction more than a number."
+	data={[
+		{ label: "Jan", value: 144 },
+		{ label: "Feb", value: 245 },
+		{ label: "Mar", value: 144 },
+		{ label: "Apr", value: 59 },
+		{ label: "May", value: 56 },
+		{ label: "Jun", value: 32 },
+	]}
+/>
+
+More than half of the year's coding hours came between January and March. No month since has matched that pace.
+
+### What I shipped
+
+**Seven tray apps.** Small, free and open source, written in Rust for Windows and macOS.
+
+<AppGrid
+	items={[
+		{
+			name: "Cota",
+			href: "https://josebarbosa.dev/cota/",
+			icon: cota,
+			text: "Shows your Claude usage limits.",
+		},
+		{
+			name: "Sua Vez",
+			href: "https://josebarbosa.dev/suavez/",
+			icon: suavez,
+			text: "Tells you when a coding agent is waiting for you.",
+		},
+		{
+			name: "Porta",
+			href: "https://josebarbosa.dev/porta/",
+			icon: porta,
+			text: "Lists what's listening on your ports and lets you stop it.",
+		},
+		{
+			name: "Cantos",
+			href: "https://josebarbosa.dev/cantos/",
+			icon: cantos,
+			text: "Hot corners, with actions you pick.",
+		},
+		{
+			name: "Cafe",
+			href: "https://josebarbosa.dev/cafe/",
+			icon: cafe,
+			text: "Keeps the computer awake.",
+		},
+		{
+			name: "Luz",
+			href: "https://josebarbosa.dev/luz/",
+			icon: luz,
+			text: "Warms the screen at night.",
+		},
+		{
+			name: "Sonus",
+			href: "https://josebarbosa.dev/sonus/",
+			icon: sonus,
+			text: "A volume slider for every app.",
+		},
+	]}
+/>
+
+<Image
+	alt="The Cota panel, showing 88 percent of the weekly Claude limit used"
+	src={cotaPanel}
+	width={340}
+/>
+
+None of them is a SaaS product, so none of them counts toward the six.
+
+**[Thai Dividends](https://josebarbosa.dev/thaidividends).** A calendar of ex-dividend and payment dates for stocks on the Thai exchange, in English and Thai.
+
+**[Terna](https://terna.josebarbosa.dev).** Training, food and recovery in one app, because building muscle takes all three. The web version is live. I log my own meals in it, and I still find food logging hard, so making it quicker is high on my list.
+
+### What I didn't finish
+
+[Vera](https://josebarbosa.dev/portfolio/#vera), which enriches company data, and my [.NET SaaS template](https://josebarbosa.dev/portfolio/#dotnet-saas) are both still in progress. [Guilda](https://guilda.josebarbosa.dev), a self-hosted company staffed by AI agents, has a waitlist and no release yet.
+
+<Image
+	alt="The Vera partnership inbox, with three matched companies and their match scores"
+	src={veraInbox}
+	width={760}
+/>
+
+With coding agents, starting a product is cheap. With my recent apps I jumped straight into code. I'm changing that: the problem, the solution and the screens come first, and the code after.
+
+### GPT-2 in plain C#
+
+In November I spoke at .NET Conf Thailand, the conference I've helped organize for years. The talk was "No Magic: Building GPT from Scratch in C#".
+
+I use LLMs every day, and for a long time I had no idea what was going on inside them. So I built one in the language I know best: GPT-2 small, 124 million parameters, using `float[]` arrays and `for` loops with no ML framework. It loads OpenAI's real weights, and its output matches the Python version to about four decimal places. On a MacBook M4, CPU only, it writes over 100 tokens per second.
+
+One thing I showed is what happens to Thai. GPT-2 reads text in tokens, and it learned mostly from English.
+
+<BarChart
+	title="Tokens GPT-2 needs to read the same greeting"
+	note="“Hello, how are you?” and “สวัสดีครับ คุณสบายดีไหม”. Source: kidchenko/dotnet-gpt2."
+	data={[
+		{ label: "English", value: 6 },
+		{ label: "Thai", value: 45 },
+	]}
+/>
+
+The code is on GitHub: [kidchenko/dotnet-gpt2](https://github.com/kidchenko/dotnet-gpt2). If you can read a `for` loop, you can read it.
+
+## Health
+
+February was my biggest month of coding, and I didn't train once.
+
+<YearGrid
+	title="Days I trained"
+	unit="days"
+	note="Source: Fitbod. The export stops on 14 November 2026, so the empty squares after it are unknown."
+	years={[
+		{ year: 2025, days: gymDays["2025"] },
+		{ year: 2026, days: gymDays["2026"], until: "11-14" },
+	]}
+/>
+
+When I went back in March, I trained 12 or 13 days a month for two months, full body, built around squats, Romanian deadlifts, incline dumbbell press and pulldowns. In May I squatted 87.5 kg for 6 reps, up from a best of 80 kg for 6 in 2025. Then it went quiet, with four sessions between June and August. I started again in September.
+
+## Investments
+
+I invest for dividends, in Brazil and in Thailand.
+
+In Brazil it's about 87% stocks and 13% real estate funds.
+
+<BarChart
+	title="My Brazilian portfolio by sector, November 2026"
+	unit="%"
+	data={[
+		{ label: "Financials", value: 31 },
+		{ label: "Utilities", value: 25 },
+		{ label: "Real estate funds", value: 13 },
+		{ label: "Health", value: 9 },
+		{ label: "Telecom", value: 9 },
+		{ label: "Consumer", value: 7 },
+		{ label: "Commodities", value: 6 },
+	]}
+/>
+
+When I last reviewed it, four companies made up around 41% of the portfolio: Sanepar (SAPR11), Itaúsa (ITSA4), BB Seguridade (BBSE3) and Vivo (VIVT3). I had 41 positions. I'm rebalancing for quality and cutting down the number of real estate funds, and I'd rather not sell anything at a big loss to do it.
+
+I also sold covered calls and puts for extra income. One put on Banco do Brasil (BBAS3) was exercised, and on a position that small the broker's fee ate a good part of the return. Now I'd rather roll the option than be assigned. In October, when Brazilian stocks fell hard, I bought Banco do Brasil shares.
+
+In Thailand, the names I held this year include Advanced Info Service (ADVANC), Kasikornbank (KBANK), Bangkok Bank (BBL), TISCO and the water utility TTW. Keeping track of their dates is what Thai Dividends is for.
+
+None of this is advice. It's just what I did.
+
+## 2027
+
+- Get Terna onto phones, with v1 kept small.
+- Take Vera and the .NET SaaS template to paying customers.
+- Design first, then code.
+
+If you're building something similar, or want to talk about any of this, [write to me](https://josebarbosa.dev/contact/).
